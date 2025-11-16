@@ -1,0 +1,12 @@
+{
+  "preset": "laravel",
+  "exclude": [
+    "vendor/*",
+    "node_modules/*",
+    "bootstrap/cache/*",
+    "storage/*",
+    "public/*",
+    "coverage/*",
+    ".phpunit.result.cache"
+  ]
+}
