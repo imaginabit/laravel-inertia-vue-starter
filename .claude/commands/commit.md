@@ -69,6 +69,7 @@ When analyzing the diff, consider splitting commits based on these criteria:
 ## Examples
 
 Good commit messages:
+
 - feat: add user authentication system
 - fix: resolve memory leak in rendering process
 - docs: update API documentation with new endpoints
@@ -89,6 +90,7 @@ Good commit messages:
 - style: clean up Vue component following best practices
 
 Example of splitting commits:
+
 - First commit: feat: add new solc version type definitions
 - Second commit: docs: update documentation for new solc versions
 - Third commit: chore: update package.json dependencies
@@ -112,3 +114,6 @@ Example of splitting commits:
 - Before committing, the command will review the diff to identify if multiple commits would be more appropriate
 - If suggesting multiple commits, it will help you stage and commit the changes separately
 - Always reviews the commit diff to ensure the message matches the changes
+- No co-author by AI lines
+- No Claude signature lines
+- Dont write 🤖 Generated with [Claude Code](https://claude.com/claude-code)
