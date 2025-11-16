@@ -1,5 +1,26 @@
 # Project Setup Guide
 
+## Template Information
+
+This is a **full-stack starter template** designed to help you quickly spin up modern Laravel + Vue 3 applications using InertiaJS for seamless full-stack development.
+
+**What makes this template special:**
+
+- 🎯 **Zero Configuration Start**: Install dependencies and start coding immediately
+- 🔧 **Pre-configured Tooling**: Testing, formatting, linting, and git hooks ready to use
+- 🚀 **Production-Ready**: Optimized build, security headers, and deployment best practices
+- 📚 **Well-Documented**: Comprehensive guides and examples included
+
+**Use this template as:**
+
+1. A starting point for new Laravel + Vue projects
+2. A reference implementation of modern full-stack patterns
+3. A learning resource for Laravel, Vue 3, and InertiaJS integration
+
+---
+
+## Project Setup Guide
+
 A comprehensive guide for setting up this Laravel + Vue 3 + InertiaJS project from scratch.
 
 ## Table of Contents
@@ -91,6 +112,53 @@ composer run dev
 ```
 
 Visit `http://localhost:8000` - You're ready! 🎉
+
+---
+
+## Using This Template
+
+### As a GitHub Template (Recommended for New Projects)
+
+1. **Click "Use this template"** on the GitHub repository page
+2. **Name your repository** (e.g., `my-awesome-app`)
+3. **Clone your new repository:**
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
+   cd YOUR-REPO-NAME
+   ```
+4. **Follow the [Quick Start](#quick-start-recommended) guide above**
+
+### After Cloning (Alternative Method)
+
+1. **Clone this repository:**
+   ```bash
+   git clone https://github.com/ORIGINAL-OWNER/templaravel.git
+   cd templaravel
+   ```
+2. **Remove the git history** (optional, but recommended for a clean start):
+   ```bash
+   rm -rf .git
+   git init
+   git add .
+   git commit -m "Initial commit"
+   ```
+3. **Update the following files** to reflect your project:
+   - `composer.json`: Update name, description, and keywords
+   - `README.md`: Update project name and description
+   - `.env.example`: Update APP_NAME and other relevant values
+4. **Follow the [Quick Start](#quick-start-recommended) guide above**
+
+### Important: Update composer.json
+
+After creating your project from this template, update the package information in `composer.json`:
+
+```json
+{
+  "name": "your-vendor/your-project-name",
+  "description": "Your project description here",
+  "keywords": ["laravel", "vue", "your-custom-keywords"]
+}
+```
 
 ---
 
@@ -301,7 +369,7 @@ composer run dev
 php artisan serve                    # Terminal 1
 npm run dev                          # Terminal 2 (optional)
 php artisan queue:listen             # Terminal 3 (optional)
-php artisan pail                     # Terminal 4 (optional)
+php artisan pail                     # Terminal 4 (optional) application logs.
 ```
 
 ### Working with Code

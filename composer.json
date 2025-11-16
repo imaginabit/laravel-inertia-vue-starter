@@ -1,11 +1,23 @@
 {
   "$schema": "https://getcomposer.org/schema.json",
-  "name": "laravel/laravel",
+  "name": "templaravel/laravel-vue-inertia",
   "type": "project",
-  "description": "The skeleton application for the Laravel framework.",
+  "description": "A modern full-stack starter template combining Laravel 12, Vue 3, InertiaJS, and Tailwind CSS with testing, formatting, and developer tools pre-configured.",
   "keywords": [
     "laravel",
-    "framework"
+    "vue",
+    "inertia",
+    "inertiajs",
+    "tailwind",
+    "tailwindcss",
+    "template",
+    "starter",
+    "fullstack",
+    "php",
+    "vite",
+    "tailwind",
+    "starter-template",
+    "full-stack"
   ],
   "license": "MIT",
   "require": {

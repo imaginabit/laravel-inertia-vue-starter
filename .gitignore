@@ -46,7 +46,7 @@ composer.lock
 
 # IDEs
 /.vscode/
-/!.vscode/extensions.json
+!.vscode/extensions.json
 /.idea/
 /*.swp
 *.swo
