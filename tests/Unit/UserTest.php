@@ -5,12 +5,13 @@ namespace Tests\Unit;
 use Tests\TestCase;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\Test;
 
 class UserTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function it_can_create_a_user(): void
     {
         $user = User::factory()->create([
@@ -26,7 +27,7 @@ class UserTest extends TestCase
         $this->assertEquals('juan@example.com', $user->email);
     }
 
-    /** @test */
+    #[Test]
     public function it_requires_a_name(): void
     {
         $this->expectException(\Illuminate\Database\QueryException::class);
@@ -37,7 +38,7 @@ class UserTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_requires_a_unique_email(): void
     {
         User::factory()->create([
@@ -53,7 +54,7 @@ class UserTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_hashes_the_password(): void
     {
         $user = User::factory()->create([

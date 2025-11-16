@@ -6,12 +6,13 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 use Inertia\Inertia;
 use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\Test;
 
 class InertiaRoutesTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function it_shows_welcome_page(): void
     {
         $response = $this->get('/');
@@ -24,7 +25,7 @@ class InertiaRoutesTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_shows_dashboard_page_with_user_data(): void
     {
         $response = $this->get('/dashboard');
@@ -38,7 +39,7 @@ class InertiaRoutesTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function welcome_page_shows_laravel_and_php_versions(): void
     {
         $response = $this->get('/');
