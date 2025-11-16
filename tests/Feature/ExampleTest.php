@@ -20,4 +20,3 @@ class ExampleTest extends TestCase
         $response->assertSee('Laravel');
     }
 }
-
