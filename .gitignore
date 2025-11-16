@@ -25,6 +25,10 @@ composer.lock
 /.phpunit.cache
 /phpunit.xml
 
+# Coverage Reports
+/coverage/
+
+
 # Node.js
 /node_modules/
 /.pnp
