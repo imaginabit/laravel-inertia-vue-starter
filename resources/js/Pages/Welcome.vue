@@ -3,7 +3,7 @@
   import { ref, onMounted } from 'vue'
 
   // ========================================
-  // PROPS: Recibe datos desde el controlador Laravel
+  // PROPS: Receives data from Laravel controller
   // ========================================
   defineProps({
     laravelVersion: {
@@ -17,21 +17,21 @@
   })
 
   // ========================================
-  // ESTADO REACTIVO: Controla las animaciones de entrada
+  // REACTIVE STATE: Controls entry animations
   // ========================================
   const isVisible = ref(false)
 
   // ========================================
-  // HOOK DE CICLO DE VIDA: Se ejecuta cuando el componente se monta
-  // Activamos la visibilidad para iniciar animaciones
+  // LIFECYCLE HOOK: Runs when component mounts
+  // Activate visibility to start animations
   // ========================================
   onMounted(() => {
     isVisible.value = true
   })
 
   // ========================================
-  // DATOS ESTÁTICOS: Información del stack tecnologico
-  // Cada tecnología tiene su propio ícono y colores para diferenciarlas
+  // STATIC DATA: Technology stack information
+  // Each technology has its own icon and colors to differentiate them
   // ========================================
   const techStack = [
     {
@@ -62,59 +62,22 @@
 </script>
 
 <template>
-  <!-- ========================================
-       HEAD: Establece el título de la página en el navegador
-       InertiaJS maneja automáticamente las meta tags
-  ======================================== -->
   <Head title="Welcome" />
 
-  <div class="test relative min-h-screen bg-gradient-to-br from-slate-900">prueba</div>
-
-  <!-- ========================================
-       CONTENEDOR PRINCIPAL: Layout con gradiente oscuro
-       - relative: Para posicionar elementos absolutos internos
-       - overflow-hidden: Oculta elementos que se salgan del contenedor
-       - Gradiente: De negro/púrpura para un look moderno
-  ======================================== -->
-  <div
-    class="relative min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 overflow-hidden"
-  >
-    <!-- ========================================
-         ELEMENTOS DE FONDO ANIMADOS: Círculos con blur para efecto visual
-         - position absolute: Posicionados relativo al contenedor padre
-         - filter blur-xl: Desenfoque fuerte para efecto "blob"
-         - opacity-20: Transparencia para efecto sutil
-         - animate-blob: Animación personalizada CSS (definida abajo)
-    ======================================== -->
+  <!-- Main container with animated background blobs -->
+  <div class="relative min-h-screen overflow-hidden bg-black">
     <div class="absolute inset-0 overflow-hidden">
-      <div
-        class="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"
-      ></div>
-      <div
-        class="absolute -bottom-40 -left-40 w-80 h-80 bg-yellow-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"
-      ></div>
-      <div
-        class="absolute top-40 left-40 w-80 h-80 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"
-      ></div>
+      <div class="blob-bg-purple"></div>
+      <div class="blob-bg-yellow"></div>
+      <div class="blob-bg-pink"></div>
     </div>
 
-    <!-- ========================================
-         CONTENIDO PRINCIPAL: Centro de la página con espaciado responsivo
-         - relative: Por encima de los elementos de fondo
-         - p-4 sm:p-6 lg:p-8: Padding responsivo
-    ======================================== -->
+    <!-- Centered content container -->
     <div class="relative flex items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
       <div class="w-full max-w-4xl" :class="{ 'animate-fade-in': isVisible }">
-        <!-- ========================================
-             SECCIÓN HEADER: Título principal y subtítulo
-             - text-5xl sm:text-6xl lg:text-7xl: Tamaño responsivo
-             - bg-clip-text: Permite usar gradientes en texto
-             - mb-6: Margin bottom para separar del contenido siguiente
-        ======================================== -->
+        <!-- Header section with title and badge -->
         <div class="text-center mb-12 animate-fade-in-down">
-          <div
-            class="inline-flex items-center justify-center mb-6 px-6 py-2 rounded-full bg-white/5 backdrop-blur-lg border border-white/10"
-          >
+          <div class="main-badge">
             <svg class="w-5 h-5 mr-2 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
               <path d="M10 2L3 7v11h4v-6h6v6h4V7l-7-5z" />
             </svg>
@@ -129,36 +92,23 @@
             Laravel + Vue 3 + InertiaJS
           </p>
           <div class="flex items-center justify-center space-x-2 mb-4">
-            <div class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></div>
-            <div
-              class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"
-              style="animation-delay: 0.2s"
-            ></div>
-            <div
-              class="w-2 h-2 rounded-full bg-red-500 animate-pulse"
-              style="animation-delay: 0.4s"
-            ></div>
+            <div class="pulse-dot-purple"></div>
+            <div class="pulse-dot-pink"></div>
+            <div class="pulse-dot-red"></div>
           </div>
-          <div
-            class="w-32 h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 mx-auto rounded-full shadow-lg shadow-purple-500/30"
-          ></div>
+          <div class="decorative-line"></div>
         </div>
 
-        <!-- ========================================
-             TARJETAS DE TECNOLOGÍAS: Grid de 4 columnas en desktop
-             - grid-cols-1 sm:grid-cols-2 lg:grid-cols-4: Responsive grid
-             - gap-6: Espaciado entre tarjetas
-             - transition-group: Animaciones de entrada para cada tarjeta
-        ======================================== -->
+        <!-- Technology stack cards grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           <transition-group name="card" tag="div" class="contents">
             <div
               v-for="(tech, index) in techStack"
               :key="tech.name"
               :style="{ animationDelay: `${index * 150}ms` }"
-              class="card-hover bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20 shadow-2xl hover:border-purple-400/50 transition-all duration-300 group relative overflow-hidden"
+              class="tech-card bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20 shadow-2xl hover:border-purple-400/50 transition-all duration-300 group relative overflow-hidden"
             >
-              <!-- Efecto de brillo al hover -->
+              <!-- Hover glow effect -->
               <div
                 class="absolute inset-0 bg-gradient-to-r from-purple-600/0 via-pink-600/0 to-purple-600/0 group-hover:from-purple-600/20 group-hover:via-pink-600/20 group-hover:to-purple-600/20 transition-all duration-500 opacity-0 group-hover:opacity-100"
               ></div>
@@ -190,15 +140,11 @@
           </transition-group>
         </div>
 
-        <!-- ========================================
-             TARJETAS INFORMATIVAS: 2 columnas en desktop (Características y Versiones)
-             - grid-cols-1 md:grid-cols-2: Una columna en móvil, dos en desktop
-             - bg-white/10: Fondo blanco con 10% de opacidad (efecto cristal)
-             - backdrop-blur-lg: Efecto blur del fondo
+        <!-- Information cards section -->
         ======================================== -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           <transition-group name="slide-left" tag="div" class="contents">
-            <!-- TARJETA DE CARACTERÍSTICAS -->
+            <!-- Features list -->
             <div
               class="bg-white/5 backdrop-blur-lg rounded-xl p-8 border border-white/10 shadow-xl hover:bg-white/10 transition-all duration-300 hover:shadow-purple-500/20 hover:shadow-2xl group"
             >
@@ -286,10 +232,8 @@
               </ul>
             </div>
 
-            <!-- TARJETA DE VERSIONES -->
-            <div
-              class="bg-white/5 backdrop-blur-lg rounded-xl p-8 border border-white/10 shadow-xl hover:bg-white/10 transition-all duration-300 hover:shadow-purple-500/20 hover:shadow-2xl group"
-            >
+            <!-- Versions list -->
+            <div class="info-card">
               <h2 class="text-2xl font-bold text-white mb-4 flex items-center">
                 <svg
                   class="w-8 h-8 mr-3 text-pink-400 group-hover:text-pink-300 transition-colors"
@@ -307,95 +251,38 @@
                 Versiones
               </h2>
               <div class="space-y-4">
-                <div
-                  class="flex justify-between items-center text-gray-300 pb-3 border-b border-white/10 hover:border-white/20 transition-colors group/item"
-                >
-                  <span class="font-medium group-hover/item:text-white transition-colors"
-                    >Laravel:</span
-                  >
-                  <span
-                    class="text-purple-400 font-mono font-bold group-hover/item:text-pink-400 transition-colors"
-                    >{{ laravelVersion }}</span
-                  >
+                <div class="info-row">
+                  <span class="info-label">Laravel:</span>
+                  <span class="info-value">{{ laravelVersion }}</span>
                 </div>
-                <div
-                  class="flex justify-between items-center text-gray-300 pb-3 border-b border-white/10 hover:border-white/20 transition-colors group/item"
-                >
-                  <span class="font-medium group-hover/item:text-white transition-colors"
-                    >PHP:</span
-                  >
-                  <span
-                    class="text-purple-400 font-mono font-bold group-hover/item:text-pink-400 transition-colors"
-                    >{{ phpVersion }}</span
-                  >
+                <div class="info-row">
+                  <span class="info-label">PHP:</span>
+                  <span class="info-value">{{ phpVersion }}</span>
                 </div>
-                <div
-                  class="flex justify-between items-center text-gray-300 pb-3 border-b border-white/10 hover:border-white/20 transition-colors group/item"
-                >
-                  <span class="font-medium group-hover/item:text-white transition-colors"
-                    >Vue:</span
-                  >
-                  <span
-                    class="text-purple-400 font-mono font-bold group-hover/item:text-pink-400 transition-colors"
-                    >3.x (Latest)</span
-                  >
+                <div class="info-row">
+                  <span class="info-label">Vue:</span>
+                  <span class="info-value">3.x (Latest)</span>
                 </div>
-                <div
-                  class="flex justify-between items-center text-gray-300 hover:border-white/20 transition-colors group/item"
-                >
-                  <span class="font-medium group-hover/item:text-white transition-colors"
-                    >InertiaJS:</span
-                  >
-                  <span
-                    class="text-purple-400 font-mono font-bold group-hover/item:text-pink-400 transition-colors"
-                    >Latest</span
-                  >
+                <div class="info-row">
+                  <span class="info-label">InertiaJS:</span>
+                  <span class="info-value">Latest</span>
                 </div>
               </div>
             </div>
           </transition-group>
         </div>
 
-        <!-- ========================================
-             BOTÓN CTA (Call To Action): Enlace al Dashboard
-             - relative: Para posicionar elementos absolutos internos
-             - overflow-hidden: Evita que el contenido se desborde
-             - hover:scale-105: Efecto de zoom al pasar el mouse
-             - Doble gradiente: Uno base y otro que aparece en hover
-        ======================================== -->
+        <!-- Versions card -->
         <div class="text-center animate-fade-in-up" style="animation-delay: 600ms">
           <div class="relative inline-block">
-            <!-- Glow effect -->
-            <div
-              class="absolute -inset-1 bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 rounded-full blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"
-            ></div>
-            <Link
-              href="/dashboard"
-              class="group relative inline-flex items-center px-10 py-4 text-lg font-bold text-white rounded-full overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 shadow-2xl"
-            >
-              <span
-                class="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 transition-transform group-hover:scale-105"
-              ></span>
-              <span
-                class="absolute inset-0 bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              ></span>
-
-              <!-- Animated shine effect -->
-              <span
-                class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-              >
-                <span
-                  class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 animate-shine"
-                ></span>
+            <Link href="/dashboard" class="group cta-button">
+              <span class="cta-button-base"></span>
+              <span class="cta-button-hover"></span>
+              <span class="shine-effect">
+                <span class="shine-bar"></span>
               </span>
-
-              <span class="relative flex items-center">
-                <svg
-                  class="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
+              <span class="cta-button-content">
+                <svg class="cta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -404,12 +291,7 @@
                   />
                 </svg>
                 Ir al Dashboard
-                <svg
-                  class="ml-2 w-5 h-5 transform transition-transform group-hover:translate-x-1"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
+                <svg class="cta-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -422,11 +304,7 @@
           </div>
         </div>
 
-        <!-- ========================================
-             FOOTER: Texto de cierre
-             - mt-16: Margin top para separar del contenido principal
-             - text-gray-500: Color gris claro
-        ======================================== -->
+        <!-- CTA button section -->
         <div class="mt-16 text-center">
           <p class="text-gray-500 text-sm">Desarrollado con ❤️ usando las mejores tecnologías</p>
         </div>
@@ -441,11 +319,11 @@
     background-color: grey;
   }
   /* ========================================
-   ANIMACIONES PERSONALIZADAS:
-   Estas animaciones CSS crean efectos visuales únicos
+   CUSTOM ANIMATIONS:
+   These CSS animations create unique visual effects
 ======================================== */
 
-  /* Animación de "blob" para los círculos de fondo */
+  /* Blob animation for background circles */
   @keyframes blob {
     0%,
     100% {
@@ -459,12 +337,12 @@
     }
   }
 
-  /* Aplicar animación blob */
+  /* Apply blob animation */
   .animate-blob {
     animation: blob 7s infinite;
   }
 
-  /* Delay para desincronizar las animaciones */
+  /* Delay to desynchronize animations */
   .animation-delay-2000 {
     animation-delay: 2s;
   }
@@ -473,7 +351,7 @@
     animation-delay: 4s;
   }
 
-  /* Fade in básico (opacidad + movimiento vertical) */
+  /* Basic fade in (opacity + vertical movement) */
   @keyframes fadeIn {
     from {
       opacity: 0;
@@ -485,7 +363,7 @@
     }
   }
 
-  /* Fade in desde arriba */
+  /* Fade in from top */
   @keyframes fadeInDown {
     from {
       opacity: 0;
@@ -497,7 +375,7 @@
     }
   }
 
-  /* Fade in desde abajo */
+  /* Fade in from bottom */
   @keyframes fadeInUp {
     from {
       opacity: 0;
@@ -509,7 +387,7 @@
     }
   }
 
-  /* Slide in desde la izquierda */
+  /* Slide in from left */
   @keyframes slideLeft {
     from {
       opacity: 0;
@@ -521,14 +399,14 @@
     }
   }
 
-  /* Expansión de ancho (para las barras de progreso de tech stack) */
+  /* Width expansion (for tech stack progress bars) */
   @keyframes expandWidth {
     to {
       width: 100%;
     }
   }
 
-  /* Animación de brillo (shine) */
+  /* Shine animation */
   @keyframes shine {
     0% {
       transform: translateX(-100%) skewX(-12deg);
@@ -538,7 +416,7 @@
     }
   }
 
-  /* Animación tilt (ligera inclinación) */
+  /* Tilt animation (slight inclination) */
   @keyframes tilt {
     0%,
     100% {
@@ -549,7 +427,7 @@
     }
   }
 
-  /* Aplicar animaciones */
+  /* Apply animations */
   .animate-fade-in {
     animation: fadeIn 0.6s ease-out forwards;
   }
@@ -562,7 +440,7 @@
     animation: fadeInUp 0.8s ease-out forwards;
   }
 
-  /* Animaciones adicionales */
+  /* Additional animations */
   .animate-shine {
     animation: shine 1.5s ease-in-out infinite;
   }
@@ -571,7 +449,7 @@
     animation: tilt 10s infinite;
   }
 
-  /* Transiciones para grupos de elementos */
+  /* Transitions for element groups */
   .slide-left-enter-active {
     transition: all 0.5s ease-out;
   }
@@ -590,9 +468,267 @@
     transform: scale(0.9) translateY(20px);
   }
 
-  /* Efecto hover para tarjetas (levantar ligeramente) */
+  /* Hover effect for cards (lift slightly) */
   .card-hover:hover {
     transform: translateY(-5px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  /* ========================================
+     COMPONENTES PERSONALIZADOS
+  ======================================== */
+
+  /* Animated background elements (blob circles) */
+  .blob-bg-purple {
+    position: absolute;
+    top: -10rem;
+    right: -10rem;
+    width: 20rem;
+    height: 20rem;
+    background-color: rgb(168 85 247);
+    border-radius: 9999px;
+    mix-blend-mode: multiply;
+    filter: blur(64px);
+    opacity: 0.2;
+    animation: blob 7s infinite;
+  }
+
+  .blob-bg-yellow {
+    position: absolute;
+    bottom: -10rem;
+    left: -10rem;
+    width: 20rem;
+    height: 20rem;
+    background-color: rgb(234 179 8);
+    border-radius: 9999px;
+    mix-blend-mode: multiply;
+    filter: blur(64px);
+    opacity: 0.2;
+    animation: blob 7s infinite;
+    animation-delay: 2s;
+  }
+
+  .blob-bg-pink {
+    position: absolute;
+    top: 10rem;
+    left: 10rem;
+    width: 20rem;
+    height: 20rem;
+    background-color: rgb(236 72 153);
+    border-radius: 9999px;
+    mix-blend-mode: multiply;
+    filter: blur(64px);
+    opacity: 0.2;
+    animation: blob 7s infinite;
+    animation-delay: 4s;
+  }
+
+  /* Main badge (Template Ready) */
+  .main-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem 1.5rem;
+    border-radius: 9999px;
+    background-color: rgb(255 255 255 / 0.05);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgb(255 255 255 / 0.1);
+  }
+
+  /* Animated loading dots */
+  .pulse-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+  }
+
+  .pulse-dot-purple {
+    background-color: rgb(168 85 247);
+    animation: pulse 2s infinite;
+  }
+
+  .pulse-dot-pink {
+    background-color: rgb(236 72 153);
+    animation: pulse 2s infinite;
+    animation-delay: 0.2s;
+  }
+
+  .pulse-dot-red {
+    background-color: rgb(239 68 68);
+    animation: pulse 2s infinite;
+    animation-delay: 0.4s;
+  }
+
+  /* Technology card */
+  .tech-card {
+    transition:
+      transform 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .tech-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Info card (Features and Versions) */
+  .info-card {
+    background-color: rgb(255 255 255 / 0.05);
+    backdrop-filter: blur(16px);
+    border-radius: 0.75rem;
+    padding: 2rem;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s;
+  }
+
+  .info-card:hover {
+    background-color: rgb(255 255 255 / 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Information row (Laravel:, PHP:, etc.) */
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    color: rgb(209 213 219);
+    transition: all 0.3s;
+  }
+
+  .info-row:hover {
+    border-bottom-color: rgb(255 255 255 / 0.2);
+  }
+
+  .info-label {
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  .info-row:hover .info-label {
+    color: white;
+  }
+
+  .info-value {
+    color: rgb(168 85 247);
+    font-family:
+      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono',
+      'Courier New', monospace;
+    font-weight: 700;
+    transition: color 0.3s;
+  }
+
+  .info-row:hover .info-value {
+    color: rgb(236 72 153);
+  }
+
+  /* Decorative line */
+  .decorative-line {
+    width: 8rem;
+    height: 0.25rem;
+    background: linear-gradient(to right, rgb(168 85 247), rgb(236 72 153), rgb(239 68 68));
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 9999px;
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Main CTA button */
+  .cta-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 1rem 2.5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: white;
+    border-radius: 9999px;
+    overflow: hidden;
+    transition: all 0.3s;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  .cta-button:hover {
+    transform: scale(1.05);
+  }
+
+  .cta-button:active {
+    transform: scale(0.95);
+  }
+
+  .cta-button-base {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgb(147 51 234), rgb(219 39 119), rgb(239 68 68));
+    transition: transform 0.3s;
+  }
+
+  .cta-button:hover .cta-button-base {
+    transform: scale(1.05);
+  }
+
+  .cta-button-hover {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgb(168 85 247), rgb(236 72 153), rgb(239 68 68));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .cta-button:hover .cta-button-hover {
+    opacity: 1;
+  }
+
+  .cta-button-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .cta-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.5rem;
+    transition: transform 0.3s;
+  }
+
+  .cta-button:hover .cta-icon {
+    transform: rotate(12deg);
+  }
+
+  .cta-arrow {
+    margin-left: 0.5rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 0.3s;
+  }
+
+  .cta-button:hover .cta-arrow {
+    transform: translateX(0.25rem);
+  }
+
+  /* Glow effect */
+  .shine-effect {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+
+  .cta-button:hover .shine-effect {
+    opacity: 1;
+  }
+
+  .shine-bar {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.3), transparent);
+    transform: skewX(-12deg);
+    animation: shine 1.5s infinite;
   }
 </style>
