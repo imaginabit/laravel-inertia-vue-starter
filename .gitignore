@@ -1,0 +1,63 @@
+# Composer
+/vendor/
+composer.phar
+composer.lock
+
+# Entorno
+.env
+.env.*
+!.env.example
+.env.backup
+.env.production
+
+# Logs
+*.log
+/storage/logs/*.log
+/storage/logs/laravel.log
+
+# Cache
+/bootstrap/cache/
+/storage/framework/{cache,sessions,views,testing}/
+/storage/framework/cache/data/
+/storage/*.key
+/storage/pail
+/.phpunit.result.cache
+/.phpunit.cache
+/phpunit.xml
+
+# Node.js
+/node_modules/
+/.pnp
+.pnp.js
+
+# Vite
+/.vite/
+/public/build/
+/public/hot
+/public/storage
+
+# Build dist
+/dist/
+/build/
+
+# IDEs
+/.vscode/
+/!.vscode/extensions.json
+/.idea/
+/*.swp
+*.swo
+*~
+
+# Editors
+/.fleet
+/.nova
+/.zed
+/auth.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Homestead
+Homestead.json
+Homestead.yaml
