@@ -1,5 +1,5 @@
 {
-  "*.php": ["pint"],
+  "*.php": ["./vendor/bin/pint"],
   "resources/js/**/*.{js,vue,ts}": ["eslint --fix", "prettier --write"],
   "*.{json,md,yml,yaml}": ["prettier --write"]
 }
