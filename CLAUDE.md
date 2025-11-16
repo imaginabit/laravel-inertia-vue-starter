@@ -5,31 +5,39 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Quick Start
 
 ### Initial Setup
+
 ```bash
 composer run setup
 ```
+
 This installs dependencies, generates the app key, runs migrations, and builds frontend assets.
 
 ### Development
+
 ```bash
 composer run dev
 ```
+
 Runs all services concurrently: Laravel dev server, queue listener, log viewer, and Vite dev server.
 
 ### Production Build
+
 ```bash
 npm run build
 ```
+
 Builds optimized frontend assets for production.
 
 ### Testing
 
 #### Run All Tests (PHP + JavaScript)
+
 ```bash
 composer run test && npm run test:run
 ```
 
 #### PHP Tests (Laravel/PHPUnit)
+
 ```bash
 composer run test                    # Run tests
 composer run test:coverage           # Run tests with coverage
@@ -37,7 +45,47 @@ php artisan test                     # Direct PHPUnit execution
 php artisan test --filter=UserTest   # Run specific test
 ```
 
+### Code Formatting
+
+#### PHP (Laravel Pint)
+
+```bash
+composer run format       # Format all PHP files
+composer run lint         # Check PHP formatting
+```
+
+#### JavaScript/Vue (Prettier + ESLint)
+
+```bash
+npm run format            # Format JS/Vue files
+npm run lint              # Check JS/Vue formatting
+npm run lint:fix          # Fix linting issues automatically
+```
+
+#### Format Everything
+
+```bash
+npm run format-all        # Format both PHP and JS/Vue files
+composer run format-and-lint  # Format and lint both
+```
+
+#### Pre-commit Hooks (Automatic Formatting)
+
+Automatic formatting is enabled via Husky. When you commit code:
+
+- PHP files are automatically formatted with Pint
+- JS/Vue files are automatically formatted with Prettier
+- JS/Vue files are automatically linted with ESLint
+- Files are only staged after formatting passes
+
+To bypass pre-commit checks:
+
+```bash
+git commit --no-verify -m "Your message"
+```
+
 #### JavaScript/Vue Tests (Vitest)
+
 ```bash
 npm run test          # Run tests in watch mode
 npm run test:run      # Run tests once
@@ -46,6 +94,7 @@ npm run test:coverage # Run tests with coverage
 ```
 
 #### Coverage Reports
+
 - **PHP**: `coverage/php-html/index.html`
 - **JavaScript**: `coverage/js-html/index.html`
 
@@ -96,6 +145,7 @@ Both routes use Inertia to render Vue components without API calls.
 ## Available Commands
 
 ### Composer Scripts
+
 ```bash
 composer run setup       # Full project setup
 composer run dev         # Run all services (server, queue, logs, vite)
@@ -104,6 +154,7 @@ composer run test:coverage # Run tests with coverage
 ```
 
 ### NPM Scripts
+
 ```bash
 npm run dev          # Start Vite dev server
 npm run build        # Build production assets
@@ -114,6 +165,7 @@ npm run test:coverage # Run JS tests with coverage
 ```
 
 ### Laravel Artisan
+
 ```bash
 php artisan serve          # Start development server
 php artisan queue:listen   # Process queue jobs
@@ -123,6 +175,7 @@ php artisan test          # Run tests
 ```
 
 ### Code Quality
+
 ```bash
 composer install  # Install PHP dependencies
 npm install       # Install Node dependencies
@@ -131,7 +184,9 @@ npm install       # Install Node dependencies
 ## Custom Slash Commands
 
 ### `/commit [message] | --no-verify | --amend`
+
 Smart git commit command that:
+
 - Runs pre-commit checks (lint, build, tests) unless `--no-verify` is specified
 - Auto-stages all modified/new files if none are staged
 - Analyzes changes to determine if commit should be split into multiple commits
@@ -140,7 +195,9 @@ Smart git commit command that:
 - Validates commit message format and content
 
 ### `/git-status`
+
 Displays comprehensive git repository status including:
+
 - Current branch and sync status with remote
 - Staged vs unstaged changes
 - Untracked files
@@ -169,12 +226,14 @@ Displays comprehensive git repository status including:
 ## Testing Stack
 
 ### PHP Testing
+
 - **PHPUnit 11.5** - Testing framework for PHP
 - **Laravel Testing Utilities** - Built-in Laravel testing helpers
 - **Inertia Testing** - `AssertableInertia` for testing Inertia responses
 - **Coverage** - HTML and XML reports (requires Xdebug or PCOV)
 
 ### JavaScript/Vue Testing
+
 - **Vitest 4.0** - Fast unit testing framework for Vite
 - **@vue/test-utils 2.4** - Vue 3 official testing utilities
 - **@testing-library/vue 8.1** - DOM testing utilities for Vue
@@ -184,20 +243,25 @@ Displays comprehensive git repository status including:
 ## Example Tests
 
 ### PHP Unit Test (`tests/Unit/UserTest.php`)
+
 Tests model behavior, database constraints, and business logic.
 
 ### PHP Feature Test (`tests/Feature/InertiaRoutesTest.php`)
+
 Tests full HTTP requests, Inertia responses, and route behavior.
 
 ### JavaScript Page Test (`tests/js/pages/Dashboard.test.js`)
+
 Tests Vue page components, props, and rendering.
 
 ### JavaScript Component Test (`tests/js/components/Button.test.js`)
+
 Tests reusable Vue components and their interactions.
 
 ## Coverage Reports
 
 Coverage reports are generated in:
+
 - **`coverage/php-html/`** - HTML coverage for PHP code
 - **`coverage/js-html/`** - HTML coverage for JavaScript/Vue code
 
